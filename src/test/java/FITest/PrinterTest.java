@@ -19,6 +19,10 @@ class PrinterTest {
             new Employee("Mariam", 35, 3000)
     );
 
+    private final List<String> employeesNames = List.of("Ani", "Karen", "Mariam", "Anna", "Michael");
+    private final List<Integer> employeesWorkExperience = List.of(5, 2, 1, 3, 5, 10);
+
+
     @BeforeEach
     void setUp() {
         out = new ByteArrayOutputStream();
@@ -40,6 +44,21 @@ class PrinterTest {
     void printsByAgeTest() {
         Printer.printMatched(employees, e -> e.getAge() < 30);
         assertEquals("Ani (age 25, salary 1000)", out.toString().trim());
+    }
+
+    @Test
+    void printsByNameTest() {
+        Printer.printMatched(employeesNames, name -> name.startsWith("A"));
+        assertEquals("Ani", out.toString().trim());
+    }
+
+    @Test
+    void printsByWorkExperienceTest() {
+        int maxExp = employeesWorkExperience.stream()
+                .max(Integer::compareTo)
+                .orElseThrow();
+        Printer.printMatched(employeesWorkExperience, exp -> exp == maxExp);
+        assertEquals("10", out.toString().trim());
     }
 
     @Test
