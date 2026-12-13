@@ -2,11 +2,14 @@ package FITest;
 
 import FunctionalInterfaces.Employee;
 import FunctionalInterfaces.Printer;
-import org.junit.jupiter.api.*;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.List;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.testng.Assert.assertEquals;
 
 class PrinterTest {
 
@@ -23,13 +26,13 @@ class PrinterTest {
     private final List<Integer> employeesWorkExperience = List.of(5, 2, 1, 3, 5, 10);
 
 
-    @BeforeEach
+    @BeforeMethod
     void setUp() {
         out = new ByteArrayOutputStream();
         System.setOut(new PrintStream(out));
     }
 
-    @AfterEach
+    @AfterMethod
     void tearDown() {
         System.setOut(originalOut);
     }
